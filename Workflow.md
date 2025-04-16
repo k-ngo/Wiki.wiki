@@ -71,17 +71,59 @@ This matrix will be used in both evolutionary logic branches below.
 
 ## 🌿 Phase 2A: High Prey–Human Similarity → Direct Vulnerability Hypothesis
 
-### 💡 Logic:
-> If a prey species' NaV region is **highly similar to human**, and the predator evolved a toxin to target that prey, then **human NaV may also be vulnerable**.
+### 💡 Evolutionary Logic:
+> If a **prey species** has a NaV extracellular region that is **highly similar to human**, and a **predator species** evolved a toxin that successfully binds that prey’s NaV, then the same toxin may also bind and impair **human NaV**, since the binding surface remains **conserved**.
 
-### 🔍 Steps:
-1. Identify prey–human region pairs with **high similarity** (e.g., >85%).
-2. Assume the **toxin evolved to target** these conserved regions.
-3. Score each toxin–human region pair:
-   ```text
-   VulnerabilityScore = (Prey-Human Similarity) × (GeoOverlap) × (Known Prey Status)
-   ```
-4. Rank toxin–region pairs most likely to bind human NaV.
+This reflects a **conservation-driven vulnerability** scenario.
+
+---
+
+### 🔍 Step A1: Identify High-Similarity Regions
+
+- For each predator–prey pair:
+  - Scan each extracellular region of the prey NaV for **high % identity to human** (e.g., >85%).
+  - These regions are **putative binding targets** that were **not under resistance-driven evolution**.
+
+> These conserved regions are vulnerable because the toxin evolved to exploit them, and the human retains the same sequence.
+
+---
+
+### 🔍 Step A2: Assign Likely Binding Regions for Toxins
+
+- For each toxin from the predator:
+  - If it evolved to target prey with conserved NaV regions, assign those regions as **candidate human targets**.
+  - If multiple prey show the same high-similarity region, boost confidence that this is a **selectively targeted motif**.
+
+> You don’t need known binding data—conservation + ecological pressure imply possible targeting.
+
+---
+
+### 🧮 Step A3: Define Vulnerability Score
+
+For each (toxin, prey, region) triple:
+```text
+VulnerabilityScore = (Prey–Human Similarity) × (GeoOverlap) × (PreyConfidence)
+```
+
+- `Prey–Human Similarity`: % identity scaled from 0–1 (e.g., 92% → 0.92)
+- `GeoOverlap`: 1 if predator and prey co-occur geographically, 0 otherwise
+- `PreyConfidence`: binary or weighted indicator (e.g., 1 = confirmed prey, 0.5 = likely prey, 0 = unlikely)
+
+You may optionally boost the score further if **multiple prey** of the same predator show high similarity at the same region.
+
+---
+
+### 📄 Step A4: Output Ranked Predictions
+
+Create a prioritized list of toxin–NaV region matches:
+
+| Toxin  | Predator        | Region    | Prey Species | %ID to Human | Score | Notes                                 |
+|--------|------------------|-----------|---------------|---------------|-------|----------------------------------------|
+| NaTx22 | *Naja atra*     | DI-Pore   | *Rattus*      | 92%           | 0.92  | Strong conservation, co-located species |
+| NaTx22 | *Naja atra*     | DIII-Pore | *Microtus*    | 89%           | 0.89  | Shared prey region                     |
+| Hm1a   | *Heteroscodra maculata* | DIV-S3–S4 | *Mus musculus* | 86%     | 0.86  | Vulnerability inferred from high similarity |
+
+Sort by score to highlight regions where **human NaV is likely to retain toxin-binding potential**.
 
 ---
 
